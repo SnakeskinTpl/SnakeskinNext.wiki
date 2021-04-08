@@ -32,23 +32,23 @@
 - var str2 = 'baz'
 ```
 
-* На основе другого типа: Snakeskin позволяет явно преобразовать тот или иной тип в строку.
+* На основе другого типа: Snakeskin позволяет явно преобразовать тот или иной тип в строку с помощью функции `Str`.
 
 ```
-- var str = 1234.35.toString()
-- var str2 = null.toString()
+- var str = Str(1234.35)
+- var str2 = Str(null)
 
 - var node =
   < .foo
     Hello
 
-- var str3 = node.toString()
+- var str3 = Str(node)
 ```
 
 * Как результат вычисления некоторого выражения.
 
 ```
-- var str = 1234.35.toString() + " ffffuuuuu"
+- var str = Str(1234.35) + " ffffuuuuu"
 ```
 
 * Как результат некоторой IO операции, например, чтение файла с диска или получение строки как внешний параметр от конечной платформы.
@@ -123,7 +123,7 @@
 - var name = "Andrey"
 
 /// "My name is Andrey. My age is 32."
-- var myStr = t"My name is ${name}. My age is ${32.toString()}."
+- var myStr = t"My name is ${name}. My age is ${Str(32)}."
 ```
 
 ##### Комбинирование тегов
@@ -134,7 +134,7 @@
 - var name = "Andrey"
 
 /// "My name is \ Andrey. My age is \ 32."
-- var myStr = rt"My name is \ ${name}. My age is \ ${32.toString()}."
+- var myStr = rt"My name is \ ${name}. My age is \ ${Str(32)}."
 ```
 
 #### Многострочная нотация
