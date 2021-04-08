@@ -36,7 +36,9 @@
 
 ```
 - var str = Str(1234.35)
-- var str2 = Str(null)
+
+/// Функцию можно вызывать как фильтр
+- var str2 = null|Str
 
 - var node =
   < .foo
@@ -123,7 +125,7 @@
 - var name = "Andrey"
 
 /// "My name is Andrey. My age is 32."
-- var myStr = t"My name is ${name}. My age is ${Str(32)}."
+- var myStr = t"My name is ${name}. My age is ${32|Str}."
 ```
 
 ##### Комбинирование тегов
