@@ -8,10 +8,10 @@
 Данные этого типа являются примитивными, т. е. мы никак не можем деструкторизировать или изменить их.
 
 ```
-/// Result<Buf>
+/// Res<Buf>
 - var file = fs.readFile("./file.txt")
 
-/// Result<Str>
+/// Res<Str>
 - var fileAsText = fs.readFile("file.txt", {encoding: "UTF-8"})
 ```
 
@@ -61,7 +61,7 @@
 * Как результат некоторой IO операции, например, чтение файла с диска или получение строки как внешний параметр от конечной платформы.
 
 ```
-/// Result<Str>
+/// Res<Str>
 - var fileAsText = fs.readFile("file.txt", {encoding: "UTF-8"})
 
 - template bla(content: Str)
@@ -193,7 +193,7 @@
 /// Ошибка, нельзя сложить OsStr и Str
 - var b = a + "foo"
 
-/// Result<Str>
+/// Res<Str>
 - var c =
   - if var Ok(str) = a
     += str + "foo"
