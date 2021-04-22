@@ -23,6 +23,9 @@
 /// Явно определяем в Snakeskin внешнюю функцию
 - type convertToStr = (input: ?) -> Str
 
+/// Явно определяем в Snakeskin внешнюю функцию как глобальный модуль
+- type SomeConverters.convertToStr = (input: ?) -> Str
+
 /// Явно определяем в Snakeskin внешний модуль.
 /// Модуль будет доступен только после import по заданному пути
 - module "converters"
