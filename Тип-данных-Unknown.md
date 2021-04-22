@@ -21,13 +21,13 @@
 - var c = convertToStr(a)
 
 /// Явно определяем в Snakeskin внешнюю функцию
-- type convertToStr = (input: ?) -> Str
+- declare convertToStr = (input: ?) -> Str
 
 /// Явно определяем в Snakeskin внешнюю функцию как глобальный модуль
-- type SomeConverters.convertToStr = (input: ?) -> Str
+- declare SomeConverters.convertToStr = (input: ?) -> Str
 
 /// Явно определяем в Snakeskin внешний модуль.
 /// Модуль будет доступен только после import по заданному пути
-- module "converters"
-  - type convertToStr = (input: ?) -> Str
+- declare import from "converters"
+  - declare convertToStr = (input: ?) -> Str
 ```
