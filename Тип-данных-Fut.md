@@ -11,3 +11,20 @@
 /// Res<Buf>
 - var b = await a
 ```
+
+### Потоки чтения
+
+В Snakeskin нет отдельного типа для потоков чтения. Вместо этого используются итераторы, которые возвращают `Fut`.
+
+```
+/// Iter<Fut<Res<Buf>>>
+- var a = fs.readStream("myFile")
+
+- forEach a => res
+ - switch res
+   > Ok(buf)
+     ? console.log(buf)
+     
+   > Err(err)
+     ? console.log(err)
+```
