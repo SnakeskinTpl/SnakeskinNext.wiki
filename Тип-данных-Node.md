@@ -31,12 +31,12 @@
       Hello world!
 
 - switch a
-  > .foo > .&__bla > $text
+  > Node(.foo > .&__bla > $text)
     += $text
 
-  > .foo $first > .&__baz
+  > Node(.foo as $first > .&__baz)
     += $first
 
-- if var .foo > .&__bla > $text = a
+- if var Node(.foo > .&__bla > $text) = a
   ? console.log($text)
 ```
