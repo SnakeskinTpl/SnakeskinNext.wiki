@@ -4,7 +4,6 @@
 например, XML тег или css селектор.
 
 Чтобы создать такую структуру, необходимо использовать специальные директивы Snakeskin.
-Для доступа к элементу по его ключу используются символ `.`.
 
 ```
 - var a =
@@ -31,12 +30,12 @@
       Hello world!
 
 - switch a
-  > Node(.foo > .&__bla > $text)
-    += $text
+  > Node(.foo > .&__bla > text@)
+    += text
 
-  > Node(.foo as $first > .&__baz)
-    += $first
+  > Node(first@ .foo > .&__baz)
+    += first
 
-- if var Node(.foo > .&__bla > $text) = a
-  ? console.log($text)
+- if var Node(.foo > .&__bla > text@) = a
+  ? console.log(text)
 ```
