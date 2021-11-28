@@ -54,3 +54,63 @@
 ```
 - lang Stylus
 ```
+
+#### Пример описания языковой библиотеки для Stylus
+
+```
+- lib Stylus {
+  extensions: ss, ess;
+}
+
+- import * as StylusParser from stylus.rs
+
+- type Style {
+  name: Str,
+  value: Str
+}
+
+- impl To<Str> for Style
+  {name}: {value};
+
+- impl To<Struct> for Style
+  - return
+    - invoke createStyle name, value
+
+- type Selector {
+  selector: Str;
+  styles: Arr<Style>;
+}
+
+# impl To<Str> for Node<Selector>
+  ${attrs.selector} {
+    {attrs.styles}
+  }
+
+- impl To<Struct> for Node<Selector>
+  - return
+    - invoke createRule attrs.selector, attrs.styles
+
+- directive selector {
+  autoWrap;
+  strictBody;
+  shorthand: default;
+  returns: Node<Selector>;
+}
+  - return {
+    parent: parent.closestT('Node<Selector>'),
+    children: children.filterT('Node<Selector>'),
+    attrs: {
+      selector: StylusParser.expandSelector(input, parent), 
+      styles: children.filterT('Style')
+    }
+  }
+
+- directive style {
+  strictInline;
+  placement: selector, template;
+  shorthand: default;
+  returns: Style;
+}
+  - let [name, value] = StylusParser.parseStyle(input)
+  - return {name, value}
+```
