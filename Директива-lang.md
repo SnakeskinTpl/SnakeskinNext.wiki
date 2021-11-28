@@ -96,14 +96,26 @@
   shorthand: default;
   returns: Node<Selector>;
 }
-  - return {
-    parent: parent.closestT('Node<Selector>'),
-    children: children.filterT('Node<Selector>'),
-    attrs: {
-      selector: StylusParser.expandSelector(input, parent), 
-      styles: children.filterT('Style')
+  - begin
+    - return {
+      parent: parent.closestT('Node<Selector>'),
+      children: [],
+      attrs: {
+        selector: StylusParser.expandSelector(input, parent), 
+        styles: []
+      }
     }
-  }
+  
+  - end
+    - return {
+      ..self,
+      children: children.filterT('Node<Selector>'),
+      
+      attrs: {
+        ..attrs,
+        styles: children.filterT('Style')
+      }
+    }
 
 - directive style {
   strictInline;
