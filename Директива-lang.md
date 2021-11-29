@@ -99,7 +99,7 @@
       parent: parent.closestT('Node<Selector>'),
       children: [],
       attrs: {
-        selector: StylusParser.expandSelector(input, parent), 
+        selector: StylusParser.expandSelector(params, parent), 
         styles: []
       }
     }
@@ -121,6 +121,6 @@
   shorthand: default;
   returns: Style;
 }
-  - let [name, value] = StylusParser.parseStyle(input)
+  - let [name, value] = StylusParser.parseStyle(params)
   - return {name, value}
 ```
