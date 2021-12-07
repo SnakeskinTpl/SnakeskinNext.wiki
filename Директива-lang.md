@@ -90,9 +90,6 @@
 
 - directive selector {
   block;
-  autoWrap;
-  strictBody;
-  shorthand: default;
   returns: Node<Selector>;
 }
   - begin
@@ -104,14 +101,14 @@
         styles: []
       }
     }
-  
+
   - end
     - return {
-      ..self,
+      ..begin,
       children: children.filterT('Node<Selector>'),
-      
+
       attrs: {
-        ..attrs,
+        ..begin.attrs,
         styles: children.filterT('Style')
       }
     }
