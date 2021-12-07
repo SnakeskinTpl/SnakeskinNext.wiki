@@ -104,11 +104,11 @@
 
   — end
     — return {
-      .begin,
+      ..begin,
       children: children.filterT ('Node<Selector>'),
 
       attrs: {
-        .begin.attrs,
+        ..begin.attrs,
         styles: children.filterT ('Style')
       }
     }
