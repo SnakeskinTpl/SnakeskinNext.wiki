@@ -89,6 +89,7 @@
     - invoke createRule attrs.selector, attrs.styles
 
 - directive selector {
+  block;
   autoWrap;
   strictBody;
   shorthand: default;
