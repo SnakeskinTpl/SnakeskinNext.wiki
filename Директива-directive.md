@@ -39,7 +39,7 @@
 — directive style {
   returns: Style;
 }
-  — let [name, value] = StylusParser.parseStyle (input)
+  — let [name, value] = StylusParser.parseStyle(input)
   — return {name, value}
 ```
 
@@ -76,7 +76,7 @@
 — directive style {
   returns: Style;
 }
-  — let [name, value] = StylusParser.parseStyle (input)
+  — let [name, value] = StylusParser.parseStyle(input)
   — return {name, value}
 ```
 
@@ -87,6 +87,9 @@
 Дополнительно, внутри директивы `end` доступная ссылка на структуру, которую вернула открывающая часть по идентификатору `begin`.
 Ссылка `attrs` разделяется между `begin` и `end` и может использоваться для передачи различных параметров.
 
+Чтобы декларировать директиву как блочную, в блок дополнительных параметров при декларации директивы необходимо 
+передать параметр `block`.
+
 ```
 — directive selector {
   block;
@@ -94,10 +97,10 @@
 }
   — begin
     — return {
-      parent: parent.closestT ('Node<Selector>'),
+      parent: parent.closestT('Node<Selector>'),
       children: [],
       attrs: {
-        selector: StylusParser.expandSelector (params, parent),
+        selector: StylusParser.expandSelector(params, parent),
         styles: []
       }
     }
@@ -105,11 +108,92 @@
   — end
     — return {
       ..begin,
-      children: children.filterT ('Node<Selector>'),
+      children: children.filterT('Node<Selector>'),
 
       attrs: {
         ..begin.attrs,
-        styles: children.filterT ('Style')
+        styles: children.filterT('Style')
       }
     }
+```
+
+#### Дополнительные параметры
+
+##### block
+
+**Тип параметра:** логический. Необязательный параметр.
+
+Если true, то директива декларируется как блочная. Необязательный параметр.
+
+```
+— directive selector {
+  block;
+  returns: Node<Selector>;
+}
+  ...
+```
+
+##### returns
+
+**Тип параметра:** строковый.
+
+Тип значения, которое возвращает директива. Для блоков `begin` и `end` тип должен совпадать.
+
+```
+— directive style {
+  returns: Style;
+}
+  — let [name, value] = StylusParser.parseStyle(input)
+  — return {name, value}
+```
+
+##### group
+
+**Тип параметра:** список через запятую. Необязательный параметр.
+
+Задаёт список групп, к которым будет причислена данная директива. Имя группы можно использовать в других параметрах, 
+таких как `placement` и т.д.
+
+```
+— directive style {
+  returns: Style;
+  group: css, rules;
+}
+  — let [name, value] = StylusParser.parseStyle(input)
+  — return {name, value}
+```
+
+##### placement
+
+**Тип параметра: ** список через запятую. Необязательный параметр.
+
+Задает список директив или групп «внутри» которых может использоваться декларируемая директива.
+При этом заявленные директивы могут находиться на любом уровне, а не только непосредственно родительском.
+По умолчанию, любая директива может использоваться в любом месте. Для обозначения группы перед именем необходимо поставить символ `@`.
+
+```
+— directive style {
+  returns: Style;
+  placement: selector, @media;
+}
+  — let [name, value] = StylusParser.parseStyle(input)
+  — return {name, value}
+```
+
+##### parents
+
+**Тип параметра: ** список через запятую. Необязательный параметр.
+
+Задает список директив или групп непосредственно «внутри» которых может использоваться декларируемая директива.
+При этом заявленные директивы могут находиться только на прямом родительском уровне.
+По умолчанию, любая директива может использоваться в любом месте. Для обозначения группы перед именем необходимо поставить символ `@`.
+
+
+```
+— directive style {
+  returns: Style;
+  parents: selector, @media;
+}
+  — let [name, value] = StylusParser.parseStyle(input)
+  — return {name, value}
 ```
