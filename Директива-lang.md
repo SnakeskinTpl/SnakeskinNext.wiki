@@ -94,7 +94,7 @@
 }
   - begin
     - return {
-      parent: parent.closestT('Node<Selector>'),
+      parent: parent.closestT("Node<Selector>"),
       children: [],
       attrs: {
         selector: StylusParser.expandSelector(params, parent), 
@@ -105,11 +105,11 @@
   - end
     - return {
       ..begin,
-      children: children.filterT('Node<Selector>'),
+      children: children.filterT("Node<Selector>"),
 
       attrs: {
         ..begin.attrs,
-        styles: children.filterT('Style')
+        styles: children.filterT("Style")
       }
     }
 
